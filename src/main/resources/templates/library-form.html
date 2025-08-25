@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+  <title th:text="${library.id == null} ? 'Add Library' : 'Edit Library'">Library Form</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+  <style>
+    .form-wrap{display:grid; grid-template-columns: 1.1fr .9fr; gap:22px}
+    @media (max-width: 900px){.form-wrap{grid-template-columns: 1fr}}
+    .mood{border-radius:14px; overflow:hidden; box-shadow:0 10px 24px rgba(0,0,0,.12)}
+    .mood img{width:100%; height:100%; object-fit:cover}
+  </style>
+</head>
+<body>
+
+<div th:replace="fragments/header :: siteHeader"></div>
+
+<div class="container">
+     <h2 th:text="${library.id == null} ? 'Add New library' : 'Edit library'"></h2>
+
+  <div class="form-wrap">
+    <form class="form" th:action="@{/libraries/save}" th:object="${library}" method="post">
+      <input type="hidden" th:field="*{id}"/>
+  <!-- Library Name -->
+        <div>
+            <label for="name">Library Name</label>
+            <input type="text" id="name" th:field="*{name}" placeholder="e.g., Central City Library"/>
+        </div>
+
+        <!-- Location -->
+        <div>
+            <label for="location">Location</label>
+            <input type="text" id="location" th:field="*{location}" placeholder="Street, City, Country"/>
+        </div>
+
+        <!-- Number of Books -->
+        <div>
+            <label for="totalBooks">Total_Books</label>
+            <input type="number" id="totalBooks" th:field="*{totalBooks}" min="0"/>
+        </div>
+
+        <!-- Description -->
+        <div>
+            <label for="description">Description</label>
+            <textarea id="description" th:field="*{description}" placeholder="Short summary of the library, facilities, and services."></textarea>
+        </div>
+
+        <!-- Buttons -->
+      <div class="submit">
+        <button class="btn" type="submit">Save</button>
+        <a class="button" style="background:#6b7280" th:href="@{/libraries}">Cancel</a>
+      </div>
+    </form>
+</div>
+<div th:replace="fragments/footer :: siteFooter"></div>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Book • List</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+  <style>
+    /* Visual highlights spacing */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px; /* increased spacing between images */
+      margin-bottom: 50px; /* space below the cards */
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .card img:hover {
+      transform: scale(1.05);
+    }
+
+    .pad {
+      padding: 12px;
+      background: #fff;
+      text-align: center;
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .container {
+      background: #fdfdfd;
+      padding: 30px 20px;
+      margin-top: 40px; /* distance from image cards */
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .table th, .table td {
+      padding: 12px 15px;
+    }
+
+    .button {
+      padding: 10px 20px;
+      background: #2980b9;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    .button:hover {
+      background: #1c5980;
+    }
+
+    h2 {
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header/Nav -->
+<div th:replace="fragments/header :: siteHeader"></div>
+
+<!-- Visual highlights (your images) -->
+<section class="section">
+  <div class="grid cards">
+    <!-- Reading Hall -->
+    <div class="card">
+        <img th:src="@{/images/reading_hall.jpg}" alt="Reading Hall">
+        <h3>Reading Hall</h3>
+        <p>Quiet space for focused reading</p>
+    </div>
+
+    <!-- Bookshelves -->
+    <div class="card">
+        <img th:src="@{/images/bookshelves.jpg}" alt="Bookshelves">
+        <h3>Books Collection</h3>
+        <p>Wide variety of books & resources</p>
+    </div>
+
+    <!-- Digital Resources -->
+    <div class="card">
+        <img th:src="@{/images/digital_library.jpg}" alt="Digital Resources">
+        <h3>Digital Resources</h3>
+        <p>Access e-books & online journals</p>
+    </div>
+</div>
+</section>
+
+<!-- CRUD container -->
+<div class="container">
+  <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:20px;">
+    <h2>Library List</h2>
+    <a class="button" th:href="@{/libraries/new}">+ Add New Library</a>
+  </div>
+
+  <div style="overflow:auto">
+    <table class="table">
+      <thead>
+      <tr>
+        <th style="width:70px">ID</th>
+        <th style="width:200px">Library Name</th>
+        <th>Location</th>
+        <th style="width:110px">Total_Books</th>
+        <th>Description</th>
+        <th style="width:160px">Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+     <tr th:each="library, iterStat : ${libraries}">
+    	<td th:text="${iterStat.index + 1}">1</td>
+        <td th:text="${library.name}">Sample Library</td>
+        <td th:text="${library.location}">Location</td>
+        <td>
+          <span th:text="${library.totalBooks}">4</span>
+          <span class="meta"></span>
+        </td>
+        <td th:text="${library.description}">Description here</td>
+        <td>
+          <a th:href="@{'/libraries/edit/' + ${library.id}}">Edit</a> &nbsp;|&nbsp;
+          <a th:href="@{'/libraries/delete/' + ${library.id}}" onclick="return confirm('Delete this book?');" style="color:var(--danger)">Delete</a>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Footer -->
+<div th:replace="fragments/footer :: siteFooter"></div>
+
+</body>
+</html>

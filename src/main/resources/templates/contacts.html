@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Us</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: siteHeader"></div>
+
+
+<!-- Hero Section -->
+<div class="section">
+  <div class="contact-hero">
+    <div class="inner">
+      <h2 style="margin:0; font-size:clamp(26px,3.6vw,40px)">Get in touch</h2>
+      <p style="margin:8px 0 0">We’d love to help you with memberships, book inquiries, and events.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Contact Cards -->
+<div class="section">
+  <div class="contact-cards">
+    <div class="contact-card">
+      <h3>Membership Desk</h3>
+      <p class="meta">Email</p>
+      <p>membership@library.example</p>
+      <p class="meta">Phone</p>
+      <p>+91 98765 43210</p>
+    </div>
+    <div class="contact-card">
+      <h3>General Inquiries</h3>
+      <p class="meta">Phone (Mon–Sat)</p>
+      <p>+91 90123 45678</p>
+      <p class="meta">Address</p>
+      <p>123 Knowledge Avenue, Booktown City</p>
+    </div>
+    <div class="contact-card">
+      <h3>Events & Workshops</h3>
+      <p class="meta">Email</p>
+      <p>events@library.example</p>
+      <img src="/images/workshop.jpg" alt="Library Workshop" style="width:100%; border-radius:10px; margin-top:8px">
+    </div>
+  </div>
+</div>
+
+<!-- Services / Facilities -->
+<div class="section">
+  <div class="grid cards">
+    <div class="card">
+      <img src="/images/reading_hall.jpg" alt="Reading Hall">
+      <div class="pad"><strong>Reading Hall</strong><div class="meta">Open 9 AM – 8 PM</div></div>
+    </div>
+    <div class="card">
+      <img src="/images/digital_library.jpg" alt="Digital Library">
+      <div class="pad"><strong>Digital Library</strong><div class="meta">Access e-books & journals</div></div>
+    </div>
+    <div class="card">
+      <img src="/images/childrens_section.jpg" alt="Children's Section">
+      <div class="pad"><strong>Children’s Section</strong><div class="meta">Storytelling & activities</div></div>
+    </div>
+  </div>
+</div>
+
+<div th:replace="fragments/footer :: siteFooter"></div>
+</body>
+</html>

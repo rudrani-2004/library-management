@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gallery</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: siteHeader"></div>
+
+<div class="container">
+  <h2>Photo Gallery</h2>
+  <p class="meta">A glimpse into our library spaces, collections, and activities.</p>
+
+  <div class="gallery" style="margin-top:16px">
+    <img src="/images/reading_hall.jpg" alt="Reading Hall">
+    <img src="/images/bookshelves.jpg" alt="Bookshelves">
+    <img src="/images/digital_library.jpg" alt="Digital Library">
+    <img src="/images/study_area.jpg" alt="Study Area">
+    <img src="/images/childrens_section.jpg" alt="Children’s Section">
+    <img src="/images/community_events.jpg" alt="Community Events">
+    <img src="/images/workshop.jpg" alt="Workshop">
+    <img src="/images/cafe.jpg" alt="Library Café">
+    <img src="/images/library_exterior_day.jpg" alt="Library Exterior - Day">
+    <img src="/images/library_exterior_night.jpg" alt="Library Exterior - Night">
+  </div>
+</div>
+
+<div th:replace="fragments/footer :: siteFooter"></div>
+</body>
+</html>
